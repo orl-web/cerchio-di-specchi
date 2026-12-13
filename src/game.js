@@ -146,7 +146,7 @@ export class Game {
   }
 
   roundTime(r) {
-    if (r > 12) return Math.max(1.1, 2 - 0.12 * (r - 12)); // morte improvvisa: il tempo scende sotto i 2 s e chi è lento non fa in tempo
+    if (r > 12) return Math.max(0.45, 2 - 0.12 * (r - 12)); // morte improvvisa: il tempo scende sotto i 2 s e chi è lento non fa in tempo
     if (this.settings.timerMode === 'random') return Math.max(2, Math.round((2 + 28 * Math.pow(Math.random(), 1.35)) * 2) / 2);
     return Math.max(TIMER.min, Math.round(this.settings.startTime * Math.pow(TIMER.decay, r - 1)));
   }

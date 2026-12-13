@@ -34,7 +34,9 @@ export class BotBrain {
     const lo = this.style === 'rusher' ? 0.03 : this.style === 'camper' ? 0.05 : 0.3;
     const hi = this.style === 'rusher' ? 0.55 : this.style === 'camper' ? 0.4 : 0.85;
     this.turnAt = clamp(rand(lo, hi) * T, 0.05, Math.max(0.05, T - this.needTime));
+    if (this.g.round > 8) { this.turnAt = 0.05; } // dopo il round 8 tutti attaccano subito: niente stallo
     this.campFor = this.style === 'camper' ? rand(1.4, 3.6) : rand(0.25, 1.0);
+    if (this.g.round > 8) this.campFor = 2.0;
     if (this.f.alive) { this.f.setHide(false); this.f.setTurn(false); this.f.aimTarget = null; }
   }
 
@@ -49,7 +51,7 @@ export class BotBrain {
     const seeing = this.canSee();
     for (const o of this.g.fighters) {
       if (o === f || !o.alive || !seeing || !o.visiblyTurned) { this.seen.delete(o.id); continue; }
-      if (!this.seen.has(o.id)) this.seen.set(o.id, { o, at: this.t + rand(this.d.react[0], this.d.react[1]) });
+      if (!this.seen.has(o.id)) this.seen.set(o.id, { o, at: this.t + (this.g.round > 8 ? rand(0.05, 0.12) : rand(this.d.react[0], this.d.react[1])) });
     }
   }
   noticed() {
@@ -133,7 +135,7 @@ export class BotBrain {
     if (!pool.length) return;
     this.target = pick(pool);
     f.aimTarget = this.target;
-    this.fireAt = this.t + rand(this.d.aim[0], this.d.aim[1]);
+    this.fireAt = this.t + (this.g.round > 8 ? rand(0.05, 0.12) : rand(this.d.aim[0], this.d.aim[1]));
   }
 
   shoot(air = false) {
