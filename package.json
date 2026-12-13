@@ -1,0 +1,16 @@
+{
+  "name": "cerchio-di-specchi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cerchio di Specchi - sparatutto a round in cerchio con specchi infrangibili (tartarughe, talpe, struzzi, pipistrelli, uomini invisibili)",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --dev",
+    "start": "node tools/serve.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  }
+}
