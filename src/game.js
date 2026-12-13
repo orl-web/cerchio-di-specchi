@@ -104,8 +104,8 @@ export class Game {
     this.view = this.fighters[0];
 
     // la camera del riflesso vede anche il corpo del giocatore (layer 1) ma non il viewmodel (layer 2)
-    if (this.arena.reflector) {
-      const rc = this.arena.reflector.getReflectionCamera(this.camera);
+    for (const rf of [this.arena.reflector, ...this.arena.reflectors2].filter(Boolean)) {
+      const rc = rf.getReflectionCamera(this.camera);
       rc.layers.disableAll();
       rc.layers.enable(0);
       rc.layers.enable(1);

@@ -277,6 +277,7 @@ export function buildArena(mode, n, opts = {}) {
   const neonM = new MeshBasicMaterial({ color: th.accent });
   const mc = mode.mirror;
   let reflector = null;
+  const reflectors2 = [];
   for (const s of seats) {
     const center = s.pos.clone().addScaledVector(s.out, mc.dist);
     center.y = mc.cy;
@@ -328,9 +329,18 @@ export function buildArena(mode, n, opts = {}) {
       const m2 = new MeshStandardMaterial({ color: 0xcfdcea, metalness: 1, roughness: 0.05 });
       chromeMats.push(m2);
       const p = s.pos.clone().addScaledVector(s.out, -1.0);
-      const panel = new Mesh(new BoxGeometry(1.7, 1.9, 0.08), m2);
-      panel.position.set(p.x, 0.95, p.z);
-      panel.rotation.y = s.angle;
+      let panel;
+      if (s.index === viewSeat && realMirror) {
+        // secondo specchio REALE dietro il giocatore: il riflesso si rispecchia nel primo
+        panel = new Reflector(new PlaneGeometry(1.7, 1.9), { color: 0x78808c, clipBias: 0.003, multisample: 2, textureWidth: 768, textureHeight: 768 });
+        panel.position.set(p.x, 0.95, p.z);
+        panel.lookAt(p.x + s.out.x, 0.95, p.z + s.out.z);
+        reflectors2.push(panel);
+      } else {
+        panel = new Mesh(new BoxGeometry(1.7, 1.9, 0.08), m2);
+        panel.position.set(p.x, 0.95, p.z);
+        panel.rotation.y = s.angle;
+      }
       group.add(panel);
       const edge = new Mesh(new BoxGeometry(1.74, 0.04, 0.1), neonM);
       edge.position.set(p.x, 1.9, p.z);
@@ -372,7 +382,7 @@ export function buildArena(mode, n, opts = {}) {
   }
 
   const arena = {
-    group, seats, mirrors, R, Rw, theme: th, reflector, floor,
+    group, seats, mirrors, R, Rw, theme: th, reflector, reflectors2, floor,
     lights: { hemi, key, p1, p2 },
     update(t, dt) { for (const f of dyn) f(t, dt); },
     /** Cattura una mappa d'ambiente (senza combattenti) per cromature e specchi secondari. */
@@ -383,8 +393,10 @@ export function buildArena(mode, n, opts = {}) {
         cc.position.set(0, mode.id === 'bat' ? 2.5 : 1.6, 0);
         scene.add(cc);
         if (reflector) reflector.visible = false;
+        reflectors2.forEach((r) => { r.visible = false; });
         cc.update(renderer, scene);
         if (reflector) reflector.visible = true;
+        reflectors2.forEach((r) => { r.visible = true; });
         scene.remove(cc);
         for (const m of chromeMats) { m.envMap = rt.texture; m.needsUpdate = true; }
         arena.envTexture = rt.texture;
@@ -404,6 +416,7 @@ export function buildArena(mode, n, opts = {}) {
         }
       });
       if (reflector) reflector.dispose();
+      reflectors2.forEach((r) => r.dispose());
       if (arena._envRT) arena._envRT.dispose();
     },
   };

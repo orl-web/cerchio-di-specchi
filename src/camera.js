@@ -55,6 +55,9 @@ export class CameraRig {
   hurt() { this.fx.hurt = 1; }
 
   update(dt, t, ctx) {
+    // schermi stretti (telefono in verticale): allarga il FOV verticale per mantenere ~85° orizzontali
+    const asp = this.camera.aspect || 1.6;
+    this.baseFov = asp < 1.3 ? Math.min(112, (2 * Math.atan(0.9 / asp) * 180) / Math.PI) : 64;
     if (this.mode === 'first' && this.fighter) this._first(dt, t, ctx);
     else this._orbit(dt, t, ctx);
     const cam = this.camera;

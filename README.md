@@ -36,5 +36,6 @@ Console del browser: `__cds.quick('turtle')` avvia subito una partita, `__cds.fr
 ## Stato
 - Online: https://orl-web.github.io/cerchio-di-specchi/
 - Collaudate nel browser tutte e 7 le modalità (specchio, giro, riparo, camere), la mira con clic reale, round/eliminazioni/fine partita e simulazioni dei bot (partite da 3–9 round; oltre il round 12 "morte improvvisa" con tempo sotto i 2 s).
-- Build minificata (844 KB) provata nel browser. Non verificati: audio a orecchio e touch/mobile.
+- Build minificata provata nel browser; comandi touch provati con l emulazione mobile; audio avviato senza errori (non ascoltato).
+- Pipistrello: secondo specchio reale dietro il giocatore (camera sempre capovolta, anche da girato).
 - Idea non realizzata: 2 giocatori locali a schermo diviso.
